@@ -12,18 +12,23 @@ A fast, animated, single-page portfolio for **Mann Pandya**, AI Systems Engineer
 
 ## Structure
 ```
-index.html                    # markup + SEO + structured data
-assets/css/style.css          # design system + all styling
-assets/js/main.js             # animations & interactions
-assets/img/                   # favicon + social cover
-assets/resume/                # downloadable CV
-.github/workflows/deploy.yml  # auto-deploy to GitHub Pages on push to main
+index.html              # markup + SEO + structured data
+assets/css/style.css    # design system + all styling
+assets/js/main.js       # animations & interactions
+assets/img/             # favicon + social cover
+assets/resume/          # downloadable CV
+.nojekyll               # serve assets/ as-is (no Jekyll processing)
 ```
 
 ## Deploy (GitHub Pages)
-**Option A — GitHub Actions (included):** merge to `main`; the workflow builds and deploys automatically. In **Settings → Pages**, set *Source: GitHub Actions* if it isn't already.
+This site deploys straight from the `main` branch — no build step.
 
-**Option B — Deploy from a branch:** Settings → Pages → *Deploy from a branch* → `main` / root. `index.html` lives at the repo root, so it works with no config.
+1. Repo **Settings → Pages**.
+2. **Build and deployment → Source → Deploy from a branch**.
+3. Branch: **`main`** · folder **`/ (root)`** → **Save**.
+4. Wait ~1 min → live at **https://mannpandya1702.github.io/Portfolio/**
+
+`index.html` is at the repo root and `.nojekyll` ensures the `assets/` folder is served verbatim, so it works with zero configuration.
 
 ## Local preview
 ```bash
